@@ -1,5 +1,7 @@
 # Jarvis per Home Assistant
 
+[![Offrimi un caffè](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ialias)
+
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024%2B-18bcf2)
 ![HACS](https://img.shields.io/badge/HACS-custom%20repository-41bdf5)
 ![DeepSeek](https://img.shields.io/badge/LLM-DeepSeek-4d6bfe)
