@@ -3,7 +3,7 @@
 [![Offrimi un caffè](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ialias)
 
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024%2B-18bcf2)
-![HACS](https://img.shields.io/badge/HACS-custom%20repository-41bdf5)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Marketplace-custom%20repository-41BDF5)](https://www.home-assistant.io/)
 ![DeepSeek](https://img.shields.io/badge/LLM-DeepSeek-4d6bfe)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-3776ab)
 ![Licenza](https://img.shields.io/badge/licenza-MIT-2a6e4e)
@@ -32,18 +32,21 @@ Stato: versione 0.4.0, primo dei quattro pezzi previsti (vedi
 ## Cosa serve
 
 - Home Assistant 2026.9.0 o successivo.
-- [HACS](https://hacs.xyz/) installato.
+- Marketplace di Home Assistant (2026.11 o successivi).
 - Una API key di DeepSeek, da creare su
   <https://platform.deepseek.com/api_keys>.
 
 ## Installazione
 
-1. In HACS apri il menu in alto a destra e scegli **Repository personalizzati**.
-2. Incolla `https://github.com/iAlias/ha-jarvis`, scegli il tipo
-   **Integrazione** e conferma.
-3. Cerca **Jarvis** in HACS, installalo e riavvia Home Assistant.
-4. Vai in **Impostazioni → Dispositivi e servizi → Aggiungi integrazione**,
-   cerca **Jarvis** e incolla la API key di DeepSeek.
+### Dal Marketplace di Home Assistant (consigliato)
+
+1. Apri **Impostazioni → Marketplace**.
+2. Scegli **Add from link** in alto a destra.
+3. Incolla `https://github.com/iAlias/ha-jarvis` e premi **Add** (tipo **Integration**, se richiesto).
+4. Apri **Jarvis**, premi **Installa** e riavvia se richiesto.
+5. **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Jarvis**, poi incolla la API key di DeepSeek.
+
+Con Home Assistant 2026.10 o precedenti si usa HACS: **Repository personalizzati**, categoria **Integration**.
 
 Jarvis controlla la chiave e si configura da solo. Se Home Assistant ha già un
 motore di riconoscimento vocale e uno di sintesi vocale, crea anche l'assistente
