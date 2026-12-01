@@ -1,160 +1,140 @@
-# Jarvis per Home Assistant
+# Jarvis for Home Assistant
 
-[![Offrimi un caffè](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ialias)
+[![Buy me a coffee](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ialias)
 
-![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024%2B-18bcf2)
+![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.9%2B-18bcf2)
 [![Home Assistant Marketplace](https://img.shields.io/badge/Marketplace-custom%20repository-41BDF5)](https://www.home-assistant.io/)
 ![DeepSeek](https://img.shields.io/badge/LLM-DeepSeek-4d6bfe)
-![Python](https://img.shields.io/badge/Python-3.12%2B-3776ab)
-![Licenza](https://img.shields.io/badge/licenza-MIT-2a6e4e)
+![License](https://img.shields.io/badge/license-MIT-2a6e4e)
 
-Un assistente in stile Jarvis per [Home Assistant](https://www.home-assistant.io/),
-con [DeepSeek](https://platform.deepseek.com/) come cervello. Gli scrivi o gli
-parli da Assist: comanda la casa, ti dice in che stato è e risponde alle domande
-con il tono di un maggiordomo inglese.
+🇮🇹 [Leggi in italiano](README.it.md)
 
-Stato: versione 0.4.0, primo dei quattro pezzi previsti (vedi
-[Cosa arriverà](#cosa-arriverà)).
+A Jarvis-style assistant for [Home Assistant](https://www.home-assistant.io/), with
+[DeepSeek](https://platform.deepseek.com/) as its brain. Type or talk to it from Assist: it
+controls your home, tells you its state and answers questions in the tone of an English butler.
+It is designed for Italian speakers: the example phrases are in Italian.
 
-## Cosa fa
+Status: first of four planned parts (see [Roadmap](#roadmap)).
 
-- **Comanda la casa:** luci, clima, tapparelle, prese, scene e script che esponi
-  ad Assist.
-- **Dice lo stato della casa:** temperature, porte, consumi, presenze.
-- **Conversa:** domande generali, spiegazioni, calcoli.
-- **Risponde da solo, senza DeepSeek:** ora, data, meteo e timer. È più
-  rapido, non costa nulla e funziona anche senza internet.
-- **Non fa danni:** tapparelle e valvole si muovono solo dopo un tuo "sì";
-  serrature, allarme, cancelli e garage non si comandano mai a voce.
-- **Risponde a più nomi:** scegli tu le parole d'invocazione, per esempio
-  "Jarvis", "Alfredo", "mbare".
+## What it does
 
-## Cosa serve
+- **Controls the home:** lights, climate, covers, plugs, scenes and scripts you expose to Assist.
+- **Reports the state of the home:** temperatures, doors, consumption, presence.
+- **Chats:** general questions, explanations, calculations.
+- **Answers on its own, without DeepSeek:** time, date, weather and timers. Faster, free and
+  works without internet.
+- **Does no harm:** covers and valves move only after you say yes; locks, alarm, gates and
+  garage are never controlled by voice.
+- **Answers to several names:** you choose the invocation words, for example "Jarvis" or "Alfredo".
 
-- Home Assistant 2026.9.0 o successivo.
-- Marketplace di Home Assistant (2026.11 o successivi).
-- Una API key di DeepSeek, da creare su
-  <https://platform.deepseek.com/api_keys>.
+## Requirements
 
-## Installazione
+- Home Assistant 2026.9.0 or later.
+- A DeepSeek API key, created at <https://platform.deepseek.com/api_keys>.
 
-### Dal Marketplace di Home Assistant (consigliato)
+## Installation
 
-1. Apri **Impostazioni → Marketplace**.
-2. Scegli **Add from link** in alto a destra.
-3. Incolla `https://github.com/iAlias/ha-jarvis` e premi **Add** (tipo **Integration**, se richiesto).
-4. Apri **Jarvis**, premi **Installa** e riavvia se richiesto.
-5. **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Jarvis**, poi incolla la API key di DeepSeek.
+### From the Home Assistant Marketplace (recommended)
 
-Con Home Assistant 2026.10 o precedenti si usa HACS: **Repository personalizzati**, categoria **Integration**.
+1. Open **Settings → Marketplace**.
+2. Select **Add from link** in the upper-right corner.
+3. Paste `https://github.com/iAlias/ha-jarvis` and select **Add** (type **Integration**, if asked).
+4. Open **Jarvis**, select **Install** and restart if asked.
+5. **Settings → Devices & services → Add integration → Jarvis**, then paste your DeepSeek API key.
 
-Jarvis controlla la chiave e si configura da solo. Se Home Assistant ha già un
-motore di riconoscimento vocale e uno di sintesi vocale, crea anche l'assistente
-vocale "Jarvis". Altrimenti ti mostra una notifica con i passaggi per aggiungerlo
-a mano.
+On Home Assistant 2026.10 or older, use HACS instead: **Custom repositories**, category **Integration**.
 
-## Uso
+Jarvis checks the key and configures itself. If Home Assistant already has a speech-to-text and
+a text-to-speech engine, it also creates the "Jarvis" voice assistant. Otherwise it shows a
+notification with the steps to add it by hand.
 
-Apri Assist dall'app o dal browser, scegli l'assistente **Jarvis** e scrivi,
-oppure premi il microfono:
+## Usage
 
-- "Accendi la luce del salotto"
-- "Che temperatura c'è in camera?"
-- "mbare, spegni tutto"
-- "Spiegami cos'è un buco nero"
+Open Assist, choose the **Jarvis** assistant and type, or press the microphone:
 
-Jarvis vede e comanda solo i dispositivi che esponi tu in **Impostazioni →
-Assistenti vocali → Esponi**.
+- "Accendi la luce del salotto" (turn on the living room light)
+- "Che temperatura c'è in camera?" (what is the bedroom temperature?)
+- "Spiegami cos'è un buco nero" (explain what a black hole is)
 
-## Sicurezza dei comandi
+Jarvis sees and controls only the devices you expose under **Settings → Voice assistants →
+Expose**.
 
-| Dispositivi | Cosa fa Jarvis |
+## Command safety
+
+| Devices | What Jarvis does |
 |---|---|
-| Serrature, allarme, cancelli, garage, porte motorizzate | Non li comanda mai a voce: ti rimanda all'app. Può dirti in che stato sono. |
-| Tapparelle, tende, valvole | Ti chiede conferma ("Apro la tapparella del salotto?") e le muove solo se rispondi "sì". |
-| Tutto il resto | Esegue subito. |
+| Locks, alarm, gates, garage, motorised doors | Never controls them by voice: it sends you to the app. It can report their state. |
+| Covers, blinds, valves | Asks for confirmation and moves them only if you answer yes. |
+| Everything else | Acts immediately. |
 
-Gli script esposti ad Assist non passano da questo controllo: se uno apre il
-cancello, non esporlo.
+Scripts exposed to Assist bypass this check: if one opens your gate, do not expose it.
 
-## Il pulsante Jarvis
+## The Jarvis button
 
-L'integrazione aggiunge alle dashboard la card **Jarvis**: un pulsante che apre
-l'ascolto al tocco, senza dire la parola d'attivazione. Lo premi e parli:
-"aggiornami sulla casa".
-
-Per aggiungerla: modifica la dashboard → **Aggiungi scheda** → cerca **Jarvis**.
-In YAML basta:
+The integration adds a **Jarvis** card: a button that starts listening on tap, without a wake
+word. Edit the dashboard → **Add card** → search for **Jarvis**. In YAML:
 
 ```yaml
 type: custom:jarvis-card
 ```
 
-Opzioni, tutte facoltative:
-
-| Opzione | A cosa serve |
+| Option (all optional) | Purpose |
 |---|---|
-| `name` | Il nome mostrato sotto il pulsante. |
-| `pipeline_id` | L'assistente da aprire. Se manca, la card usa quello collegato a Jarvis. |
-| `color` | Il colore del pulsante, per esempio `#ff7043`. |
+| `name` | Name shown under the button. |
+| `pipeline_id` | Assistant to open. If missing, the one linked to Jarvis. |
+| `color` | Button colour, for example `#ff7043`. |
 
-Nell'app di Home Assistant il pulsante apre l'ascolto dell'app. Nel browser il
-microfono funziona solo se Home Assistant è raggiunto in HTTPS.
+In the Home Assistant app the button opens the app's listening mode. In a browser the microphone
+works only if Home Assistant is reached over HTTPS.
 
-## Impostazioni
+## Settings
 
-Apri **Impostazioni → Dispositivi e servizi → Jarvis → Configura**.
+**Settings → Devices & services → Jarvis → Configure**.
 
-| Campo | A cosa serve |
+| Field | Purpose |
 |---|---|
-| Parole d'invocazione | I nomi con cui lo chiami. Ne serve almeno uno. |
-| Personalità | Il carattere e lo stile delle risposte. Accetta i template di Home Assistant. |
-| Modello | `deepseek-flash` è veloce ed economico; `deepseek-v4-pro` è più capace ma più lento. |
-| Strumenti | Lascia **Assist** per fargli leggere e comandare la casa. Se lo togli, conversa soltanto. |
+| Invocation words | The names you call it by. At least one is required. |
+| Personality | Character and style of the replies. Accepts Home Assistant templates. |
+| Model | `deepseek-flash` is fast and cheap; `deepseek-v4-pro` is more capable but slower. |
+| Tools | Keep **Assist** to let it read and control the home. Without it, it only chats. |
 
-Le modifiche valgono dalla richiesta successiva, senza riavviare.
+Changes apply from the next request, without a restart.
 
-## Costi
+## Costs
 
-Paghi DeepSeek a consumo. Con `deepseek-flash` una richiesta tipica costa meno di
-un centesimo di dollaro. I prezzi aggiornati sono su
-<https://api-docs.deepseek.com/quick_start/pricing>.
+DeepSeek is pay-as-you-go. With `deepseek-flash` a typical request costs less than one US cent.
+Current prices: <https://api-docs.deepseek.com/quick_start/pricing>.
 
-## Riservatezza
+## Privacy
 
-DeepSeek riceve le tue frasi, le risposte, i nomi e gli stati dei dispositivi che
-esponi ad Assist e gli esiti delle azioni. Non riceve audio, credenziali di Home
-Assistant o dispositivi non esposti. La API key resta nell'archivio di Home
-Assistant e non viene scritta nei log.
+DeepSeek receives your sentences, the replies, the names and states of the devices you expose to
+Assist and the results of actions. It does not receive audio, Home Assistant credentials or
+unexposed devices. The API key stays in Home Assistant storage and is not written to the logs.
 
-## Se qualcosa non va
+## Troubleshooting
 
-| Cosa succede | Cosa fare |
+| Problem | What to do |
 |---|---|
-| "La API key non è valida" | Controlla di averla copiata per intero, oppure creane una nuova. |
-| Jarvis dice che il credito è esaurito | Ricarica il credito su DeepSeek. |
-| Jarvis dice che non riesce a collegarsi | Controlla la connessione a internet di Home Assistant e riprova. |
-| Home Assistant chiede di riconfigurare Jarvis | La chiave è stata revocata: inseriscine una nuova. |
-| Jarvis non trova un dispositivo | Esponilo in Impostazioni → Assistenti vocali → Esponi. |
-| Manca l'assistente "Jarvis" | Impostazioni → Assistenti vocali → Aggiungi assistente, e scegli Jarvis come agente di conversazione. |
+| Invalid API key | Check you copied it in full, or create a new one. |
+| Credit exhausted | Top up your DeepSeek credit. |
+| Cannot connect | Check Home Assistant's internet connection and retry. |
+| Home Assistant asks to reconfigure Jarvis | The key was revoked: enter a new one. |
+| A device is not found | Expose it under Settings → Voice assistants → Expose. |
+| The "Jarvis" assistant is missing | Settings → Voice assistants → Add assistant, and pick Jarvis as conversation agent. |
 
-Per i dettagli tecnici di un errore guarda **Impostazioni → Sistema → Registri**
-e cerca `jarvis`.
+For technical details see **Settings → System → Logs** and search for `jarvis`.
 
-## Cosa arriverà
+## Roadmap
 
-1. **Nucleo** (questa versione): cervello, impostazioni, casa e conversazione.
-2. **Orecchie PC:** programma per Windows con ascolto continuo, invocazione a
-   voce con le tue parole e comandi per il PC.
-3. **Orecchie HA:** invocazione a voce con le tue parole dai dispositivi vocali
-   collegati a Home Assistant.
-4. **Sicurezza:** avviso quando un nuovo dispositivo si collega a Jarvis o alla
-   rete di casa.
+1. **Core** (this version): brain, settings, home and conversation.
+2. **PC ears:** a Windows program with continuous listening, your own wake words and PC commands.
+3. **HA ears:** your own wake words on voice devices connected to Home Assistant.
+4. **Security:** an alert when a new device connects to Jarvis or to your home network.
 
-In questa versione le parole d'invocazione sono già riconosciute nella frase, ma
-il microfono si attiva ancora con il pulsante di Assist.
+In this version invocation words are recognised inside the sentence, but the microphone is still
+started with the Assist button.
 
-## Sviluppo
+## Development
 
 ```
 uv venv .venv --python 3.14
@@ -162,11 +142,9 @@ uv pip install --python .venv/Scripts/python.exe -r requirements_local.txt
 .venv/Scripts/python -m pytest tests/unit
 ```
 
-I test in `tests/unit` non dipendono da Home Assistant e girano ovunque. Quelli
-in `tests/ha` richiedono Linux e girano su GitHub Actions a ogni modifica.
+Tests in `tests/unit` do not depend on Home Assistant. Tests in `tests/ha` require Linux and run
+on GitHub Actions. Design notes and plan are in `docs/superpowers/` (in Italian).
 
-Design e piano sono in `docs/superpowers/`.
-
-## Licenza
+## License
 
 [MIT](LICENSE)
